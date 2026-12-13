@@ -1,0 +1,15 @@
+/* KiciaHook's menu colours: coral accent on a near-black background. */
+:root[data-theme='dark'] {
+	--sl-color-accent-low: #3a1917;
+	--sl-color-accent: #ff7771;
+	--sl-color-accent-high: #ff9a94;
+	--sl-color-black: #0e0d10;
+	--sl-color-gray-6: #19171c;
+	--sl-color-gray-5: #2a272e;
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: #ffd9d6;
+	--sl-color-accent: #c23a34;
+	--sl-color-accent-high: #5a1b18;
+}

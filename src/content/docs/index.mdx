@@ -1,0 +1,63 @@
+---
+title: KiciaHook Script API
+description: Write your own Luau features for KiciaHook with the kicia script API.
+template: splash
+hero:
+  tagline: Write your own features for KiciaHook in Luau.
+  actions:
+    - text: Get started
+      link: /kicia-api-docs/getting-started/
+      icon: right-arrow
+    - text: API reference
+      link: /kicia-api-docs/reference/
+      variant: minimal
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+KiciaHook runs your own Luau scripts. A script can add features to the menu, read fighters and
+items, react to hits and round changes, change or block your shots, and add text to the player ESP.
+
+```luau
+local script = kicia.Register({ Name = "Hello" })
+local feature = script:Feature({ Name = "Hello" })
+
+feature:OnEnabled(function(scope)
+    script.Ui.Notify("Hello is on!", { Intent = "success" })
+end)
+```
+
+Save that as `hello.luau` in your scripts folder, run it from **Scripts → Manager**, and turn on
+**Hello** under **Scripts → Features**. [Getting started](/kicia-api-docs/getting-started/) walks through it.
+
+## Dots and colons
+
+Namespaces are called with a dot. Handles and events are called with a colon.
+
+```luau
+script.Fighters.GetAll()
+script.Ui.Notify("hi")
+
+fighter:GetHealth()
+script.Events.Died:Connect(onDied)
+```
+
+## Handles
+
+The script, its features, scopes, fighters and items are all handles, which are read-only tables.
+Pass the wrong type of argument and the call raises an error that starts with `kicia:`.
+
+A handle stops working when the thing behind it is gone. A scope goes when its feature turns off,
+and a fighter goes when the player leaves. Calling a dead handle raises
+`kicia: this object is no longer valid`.
+
+## Pages
+
+<CardGrid>
+	<LinkCard title="Getting started" description="Your first script, and how to run it." href="/kicia-api-docs/getting-started/" />
+	<LinkCard title="Features & Settings" description="Menu features and their controls." href="/kicia-api-docs/features-and-settings/" />
+	<LinkCard title="Scope" description="What a feature gets while it's on." href="/kicia-api-docs/scope/" />
+	<LinkCard title="API reference" description="One page per namespace." href="/kicia-api-docs/reference/" />
+	<LinkCard title="Examples" description="Complete scripts to copy." href="/kicia-api-docs/examples/" />
+	<LinkCard title="Type definitions" description="Autocomplete for your editor." href="/kicia-api-docs/types/" />
+</CardGrid>
